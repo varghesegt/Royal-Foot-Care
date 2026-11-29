@@ -1,105 +1,81 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   FaHandsHelping,
   FaSmileBeam,
   FaHeartbeat,
   FaLeaf,
   FaBed,
-  FaSpa,
-  FaWalking,
-  FaBrain,
   FaBolt,
+  FaSpa,
+  FaBrain,
+  FaWalking,
 } from 'react-icons/fa';
+import { BENEFITS_DATA } from '../data/siteData';
 
-const benefits = [
-  {
-    title: "Relieves Pain & Fatigue",
-    icon: <FaHandsHelping className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Targets foot pressure points to ease aches, joint stiffness, and chronic fatigue.",
-  },
-  {
-    title: "Reduces Stress Instantly",
-    icon: <FaSmileBeam className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Calms the nervous system and lowers cortisol levels for full-body relaxation.",
-  },
-  {
-    title: "Boosts Blood Circulation",
-    icon: <FaHeartbeat className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Improves blood flow and oxygen delivery to muscles and vital organs.",
-  },
-  {
-    title: "Detoxifies the Body",
-    icon: <FaLeaf className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Flushes out toxins by stimulating lymphatic flow through reflex zones.",
-  },
-  {
-    title: "Improves Sleep Quality",
-    icon: <FaBed className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Induces deeper, more restful sleep by relaxing the body and mind.",
-  },
-  {
-    title: "Enhances Mood & Energy",
-    icon: <FaBolt className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Releases endorphins and boosts vitality—feel lighter, happier, and recharged.",
-  },
-  {
-    title: "Strengthens Immunity",
-    icon: <FaSpa className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Activates reflex points linked to the immune system for natural defense support.",
-  },
-  {
-    title: "Relieves Mental Fatigue",
-    icon: <FaBrain className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Improves clarity, focus, and reduces mental overload through neuro-reflex points.",
-  },
-  {
-    title: "Supports Foot Health",
-    icon: <FaWalking className="text-4xl text-teal-400 transition-transform duration-500 group-hover:scale-110" />,
-    desc: "Eases plantar fasciitis, arch pain, and improves balance and flexibility.",
-  },
+const BENEFIT_ICONS = [
+  FaHandsHelping,
+  FaSmileBeam,
+  FaHeartbeat,
+  FaLeaf,
+  FaBed,
+  FaBolt,
+  FaSpa,
+  FaBrain,
+  FaWalking,
 ];
 
 export default function Benefits() {
   return (
     <section
       id="benefits"
-      className="bg-[#0e0e0e] text-white pt-10 pb-20 px-6 md:px-12"
+      className="below-fold-section bg-[#07090d] text-slate-100 py-20 lg:py-24 px-4 sm:px-6"
     >
-      <div className="max-w-6xl mx-auto text-center">
-        <motion.h2
-          className="text-3xl md:text-5xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500"
-          initial={{ opacity: 0, y: -30 }}
+      <div className="max-w-7xl mx-auto">
+        <m.div
+          className="text-center max-w-3xl mx-auto mb-14"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          Benefits of Foot Reflexology
-        </motion.h2>
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-gold-300 mb-3">
+            Science-Backed Holistic Wellness
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+            Benefits of <span className="text-teal-400">Foot Reflexology</span>
+          </h2>
+          <p className="text-slate-400 text-base sm:text-lg">
+            Over 7,000 nerve endings in each foot connect to major organs and muscular pathways—stimulating them restores whole-body harmony.
+          </p>
+        </m.div>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
-          {benefits.map((benefit, index) => (
-            <motion.div
-              key={index}
-              className="group bg-[#1a1a1a] rounded-2xl p-6 border border-white/10 shadow-md hover:shadow-teal-500/30 transition-all duration-500 hover:scale-[1.02]"
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: index * 0.1,
-                duration: 0.8,
-                ease: [0.25, 0.1, 0.25, 1],
-              }}
-              viewport={{ once: true }}
-            >
-              <div className="mb-4">{benefit.icon}</div>
-              <h3 className="text-xl font-semibold text-teal-400 mb-2">
-                {benefit.title}
-              </h3>
-              <p className="text-gray-300 text-sm leading-relaxed">
-                {benefit.desc}
-              </p>
-            </motion.div>
-          ))}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {BENEFITS_DATA.map((benefit, index) => {
+            const Icon = BENEFIT_ICONS[index];
+            return (
+              <m.div
+                key={benefit.title}
+                className="group relative bg-[#0e141c] rounded-2xl p-6 border border-white/10 hover:border-teal-400/35 shadow-luxury transition-all duration-300 hover:-translate-y-1"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.04, duration: 0.4 }}
+                viewport={{ once: true, amount: 0.15 }}
+              >
+                <div className="flex items-start gap-4">
+                  <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-400/20 text-teal-300 group-hover:bg-teal-500/20 group-hover:scale-105 transition-all shrink-0">
+                    <Icon className="text-2xl" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-1.5 group-hover:text-teal-300 transition-colors">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed">{benefit.desc}</p>
+                  </div>
+                </div>
+              </m.div>
+            );
+          })}
         </div>
       </div>
     </section>

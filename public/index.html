@@ -1,94 +1,300 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-IN" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0e0e" />
-    <meta name="robots" content="index, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-    <!-- ✅ Favicons for all platforms -->
+    <!-- Favicons & App Icons -->
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" type="image/x-icon" />
     <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/logo192.png" />
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <!-- ✅ SEO Meta -->
-    <title>Royal Foot Care – Foot Reflexology, Pedicure & Massage in Trichy</title>
-    <meta name="title" content="Royal Foot Care – Foot Reflexology, Pedicure & Massage in Trichy" />
+    <!-- Primary SEO Meta -->
+    <title>Royal Foot Care | Best Foot Reflexology, Massage &amp; Pedicure Spa in Trichy</title>
+    <meta
+      name="title"
+      content="Royal Foot Care | Best Foot Reflexology, Massage & Pedicure Spa in Trichy"
+    />
     <meta
       name="description"
-      content="Royal Foot Care is Trichy's top-rated foot reflexology and wellness center offering expert massage, pedicures, and stress relief with certified therapists. Women-friendly & safe."
+      content="Royal Foot Care in Melapudur, Trichy offers certified foot reflexology, therapeutic pain-relief foot massage, and luxury pedicure spa services for women and men. Rated 4.9/5 by 500+ clients. Open daily 10:30 AM–9:00 PM."
     />
     <meta
       name="keywords"
-      content="Foot Reflexology Trichy, Trichy Spa, Foot Massage Trichy, Royal Foot Care, Reflexology Near Me, Women Spa Trichy, Pain Relief Therapy, Trichy Pedicure"
+      content="foot reflexology Trichy, foot massage Trichy, pedicure Trichy, best spa in Trichy, Royal Foot Care Trichy, reflexology Melapudur, women foot spa Trichy, pain relief foot therapy Tiruchirappalli"
     />
     <meta name="author" content="Royal Foot Care" />
     <link rel="canonical" href="https://royalfootcare.in/" />
 
-    <!-- ✅ Open Graph (for Facebook/WhatsApp) -->
+    <!-- Local / Geo SEO Signals -->
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Tiruchirappalli, Tamil Nadu" />
+    <meta name="geo.position" content="10.805099;78.685044" />
+    <meta name="ICBM" content="10.805099, 78.685044" />
+
+    <!-- Open Graph (Facebook / WhatsApp / LinkedIn) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Royal Foot Care" />
     <meta property="og:url" content="https://royalfootcare.in/" />
-    <meta property="og:title" content="Royal Foot Care – Trichy's #1 Reflexology & Wellness Spa" />
+    <meta
+      property="og:title"
+      content="Royal Foot Care – Trichy's Premier Foot Reflexology & Wellness Spa"
+    />
     <meta
       property="og:description"
-      content="Top-rated foot reflexology, massage & spa in Trichy. Certified staff, relaxing environment, 1000+ happy clients. Visit Royal Foot Care today."
+      content="Certified therapists for therapeutic foot reflexology, stress relief, and luxury pedicures in Melapudur, Trichy. 4.9★ Google Rating • 500+ happy clients."
     />
     <meta property="og:image" content="https://royalfootcare.in/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Royal Foot Care – Foot Reflexology and Wellness Studio in Melapudur, Trichy"
+    />
 
-    <!-- ✅ Twitter -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Royal Foot Care – Reflexology & Spa Trichy" />
+    <meta
+      name="twitter:title"
+      content="Royal Foot Care | Foot Reflexology & Pedicure Spa in Trichy"
+    />
     <meta
       name="twitter:description"
-      content="Best foot reflexology and pedicure center in Trichy. Relax, heal and rejuvenate with our certified wellness experts."
+      content="Experience deep relaxation, pain relief, and rejuvenating pedicures at Royal Foot Care in Melapudur, Tiruchirappalli."
     />
     <meta name="twitter:image" content="https://royalfootcare.in/og-cover.jpg" />
 
-    <!-- ✅ Manifest (PWA support) -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!-- Performance: Font Preconnect & Non-Blocking Load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- ✅ Preload images -->
-    <link rel="preload" as="image" href="%PUBLIC_URL%/img1.webp" />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/img3.webp" />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/img11.webp" />
+    <!-- Performance: Preload Only the Above-the-Fold LCP Hero Image -->
+    <link rel="preload" as="image" href="%PUBLIC_URL%/img3.webp" fetchpriority="high" />
 
-    <!-- ✅ JSON-LD Structured Data -->
+    <!-- Rich Structured Data (@graph: WebSite, HealthAndBeautyBusiness, OfferCatalog, Reviews, FAQPage) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Royal Foot Care",
-        "image": "https://royalfootcare.in/logo192.png",
-        "url": "https://royalfootcare.in",
-        "telephone": "+91 79047 47979",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Ground Floor, Door No 6/I, Ramesh Building, Melapudur",
-          "addressLocality": "Tiruchirappalli",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "620001",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 10.805099,
-          "longitude": 78.685044
-        },
-        "openingHours": "Mo-Su 10:00-20:00",
-        "priceRange": "₹₹",
-        "description": "Royal Foot Care is the best reflexology and wellness center in Trichy offering holistic therapies, foot massage, pedicure and stress relief.",
-        "sameAs": [
-          "https://www.facebook.com/royalfootcare.in",
-          "https://www.instagram.com/royalfootcare.in"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://royalfootcare.in/#website",
+            "url": "https://royalfootcare.in/",
+            "name": "Royal Foot Care",
+            "description": "Certified Foot Reflexology, Therapeutic Massage & Luxury Pedicure Spa in Trichy",
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": ["HealthAndBeautyBusiness", "DaySpa", "LocalBusiness"],
+            "@id": "https://royalfootcare.in/#business",
+            "name": "Royal Foot Care",
+            "image": [
+              "https://royalfootcare.in/og-cover.jpg",
+              "https://royalfootcare.in/img3.webp",
+              "https://royalfootcare.in/logo512.png"
+            ],
+            "logo": "https://royalfootcare.in/logo192.png",
+            "url": "https://royalfootcare.in/",
+            "telephone": "+91-7904747979",
+            "email": "mathew.roby96@gmail.com",
+            "priceRange": "₹700 - ₹15000",
+            "currenciesAccepted": "INR",
+            "paymentAccepted": "Cash, UPI, Card",
+            "description": "Royal Foot Care is Trichy's top-rated foot reflexology and wellness spa offering holistic reflexology therapies, pain-relief foot massage, and hygienic pedicures for women and men by certified therapists.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Ground Floor, Door No 6/I, Ramesh Building, Melapudur",
+              "addressLocality": "Tiruchirappalli",
+              "addressRegion": "Tamil Nadu",
+              "postalCode": "620001",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 10.805099,
+              "longitude": 78.685044
+            },
+            "hasMap": "https://maps.app.goo.gl/NSAcE1awUeWmkajb8",
+            "areaServed": [
+              { "@type": "City", "name": "Tiruchirappalli" },
+              { "@type": "Place", "name": "Melapudur" },
+              { "@type": "Place", "name": "Cantonment, Tiruchirappalli" },
+              { "@type": "Place", "name": "Thillai Nagar" }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "10:30",
+                "closes": "21:00"
+              }
+            ],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "bestRating": "5",
+              "ratingCount": "500"
+            },
+            "review": [
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Nithya Durga" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "Absolutely loved the ambiance and therapy. Safe and welcoming space for women with professional women staff."
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Manikandan Baskaran" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "I had severe heel pain and was suggested reflexology. Clean, professional and result-oriented."
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Priya Nithyananda" },
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "This center is a hidden gem! The staff is extremely courteous and attentive. Highly recommended for women."
+              }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Foot Reflexology & Pedicure Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "Foot Reflexology (30 min)",
+                  "price": "900",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Foot Reflexology (45 min)",
+                  "price": "1100",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Foot Reflexology (60 min)",
+                  "price": "1300",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Foot Reflexology Combo (90 min)",
+                  "price": "1800",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Basic Pedicure (45 min)",
+                  "price": "700",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Moisturising Pedicure (60 min)",
+                  "price": "900",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Silver Wellness Package (5 Hours / 2 Months)",
+                  "price": "5000",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Gold Wellness Package (12 Hours / 4 Months)",
+                  "price": "10000",
+                  "priceCurrency": "INR"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Platinum Wellness Package (20 Hours / 6 Months)",
+                  "price": "15000",
+                  "priceCurrency": "INR"
+                }
+              ]
+            },
+            "sameAs": [
+              "https://www.facebook.com/share/15bjPn8vtY/",
+              "https://maps.app.goo.gl/NSAcE1awUeWmkajb8"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://royalfootcare.in/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Royal Foot Care safe and comfortable for women in Trichy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Royal Foot Care provides a calm, private, women-friendly environment with certified female therapists dedicated to women clients, alongside male therapists for men."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does foot reflexology cost at Royal Foot Care?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Individual foot reflexology sessions start at ₹900 for 30 minutes, ₹1,100 for 45 minutes, ₹1,300 for 60 minutes, and ₹1,800 for our 90-minute combo. Pedicures start at ₹700, and multi-session packages start at ₹5,000 for 5 hours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is Royal Foot Care located and what are your hours?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We are located at Ground Floor, Door No 6/I, Ramesh Building, Melapudur, Tiruchirappalli, Tamil Nadu 620001. We are open daily from 10:30 AM to 9:00 PM."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to book an appointment in advance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Walk-ins are welcome, though booking ahead via WhatsApp or calling +91 79047 47979 guarantees your preferred time slot and therapist without waiting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What health benefits can foot reflexology help with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Foot reflexology targets nerve reflex points to relieve heel and arch pain, reduce stress and anxiety, improve blood circulation, ease hormonal discomfort, and support deeper sleep."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
   </head>
 
-  <body class="bg-black text-white">
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  <body class="bg-[#07090d] text-slate-100 antialiased selection:bg-teal-500/30 selection:text-teal-200">
+    <noscript>
+      Royal Foot Care — Foot Reflexology, Therapeutic Massage &amp; Pedicure Spa in Melapudur, Trichy.
+      Call or WhatsApp +91 79047 47979. Open daily 10:30 AM – 9:00 PM.
+    </noscript>
     <div id="root"></div>
   </body>
 </html>

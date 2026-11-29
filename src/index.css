@@ -1,73 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- GLOBAL STYLES ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: #07090d;
+  }
 
-html {
-  scroll-behavior: smooth;
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #07090d;
+    color: #f1f5f9;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.015em;
+  }
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #0e0e0e;
-  color: white;
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-  @apply antialiased;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* ---------- SCROLLBAR CUSTOMIZATION ---------- */
-
+/* Custom subtle luxury scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #07090d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #14b8a6; /* Tailwind teal-500 */
-  border-radius: 10px;
+  background: linear-gradient(180deg, #14b8a6, #0d9488);
+  border-radius: 9999px;
 }
 
-/* ---------- BASIC ELEMENT RESET ---------- */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
 }
 
-img,
-video,
-svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
 }
 
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
-  outline: none;
-}
-
-/* ---------- ROOT ELEMENT ---------- */
-
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+/* Offscreen rendering hint for faster initial paint */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }

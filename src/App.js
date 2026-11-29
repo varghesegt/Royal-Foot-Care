@@ -1,8 +1,7 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 
-// Page Components
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import About from './components/About';
@@ -10,84 +9,110 @@ import Services from './components/Services';
 import Benefits from './components/Benefits';
 import Plans from './components/Plans';
 import Testimonials from './components/Testimonials';
+import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-
-// Floating UI
 import ContactStickyButton from './components/ContactStickyButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
 
+const ROUTE_SECTION_MAP = {
+  '/about': {
+    id: 'about',
+    title: 'About Royal Foot Care | Foot Reflexology Studio in Melapudur, Trichy',
+  },
+  '/services': {
+    id: 'services',
+    title: 'Reflexology & Pedicure Services in Trichy | Royal Foot Care',
+  },
+  '/benefits': {
+    id: 'benefits',
+    title: 'Benefits of Foot Reflexology | Royal Foot Care Trichy',
+  },
+  '/pricing': {
+    id: 'pricing',
+    title: 'Pricing & Value Packages | Royal Foot Care Trichy',
+  },
+  '/testimonials': {
+    id: 'testimonials',
+    title: '4.9★ Client Reviews | Royal Foot Care Trichy',
+  },
+  '/faq': {
+    id: 'faq',
+    title: 'Frequently Asked Questions | Royal Foot Care Trichy',
+  },
+  '/contact': {
+    id: 'contact',
+    title: 'Book Appointment & Location | Royal Foot Care Melapudur, Trichy',
+  },
+};
+
+const DEFAULT_TITLE =
+  'Royal Foot Care | Best Foot Reflexology, Massage & Pedicure Spa in Trichy';
+
+function MainPage({ targetSection }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    const routeMeta = ROUTE_SECTION_MAP[location.pathname];
+    document.title = routeMeta ? routeMeta.title : DEFAULT_TITLE;
+
+    const sectionId = targetSection || routeMeta?.id;
+    if (sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [location.pathname, targetSection]);
+
+  return (
+    <main id="main-content">
+      <Home />
+      <About />
+      <Services />
+      <Benefits />
+      <Plans />
+      <Testimonials />
+      <FAQ />
+      <Contact />
+    </main>
+  );
+}
+
 function App() {
   return (
-    <Router>
-      <div className="bg-[#0e0e0e] text-white font-sans scroll-smooth">
-        {/* ✅ SEO Meta Tags */}
-        <Helmet>
-          <title>Royal Foot Care | Best Foot Reflexology & Wellness Spa in Trichy</title>
-          <meta
-            name="description"
-            content="Royal Foot Care in Trichy provides expert foot reflexology, therapeutic foot massage, and wellness spa services by certified therapists. Experience stress relief and rejuvenation today."
-          />
-          <meta
-            name="keywords"
-            content="foot reflexology Trichy, foot massage Trichy, pedicure Trichy, wellness spa Trichy, Royal Foot Care Trichy, reflexology center Trichy, women foot spa Trichy"
-          />
-          <meta name="author" content="Royal Foot Care" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <meta property="og:title" content="Royal Foot Care - Trichy’s Best Reflexology & Wellness Spa" />
-          <meta
-            property="og:description"
-            content="Top-rated foot reflexology and wellness spa in Trichy. Professional therapists, stress relief treatments, and premium pedicure packages."
-          />
-          <meta property="og:url" content="https://royalfootcare.in" />
-          <meta property="og:image" content="https://royalfootcare.in/logo192.png" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <link rel="canonical" href="https://royalfootcare.in/" />
-        </Helmet>
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <div className="min-h-screen bg-[#07090d] text-slate-100 font-sans">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-teal-500 focus:text-slate-950 focus:font-semibold"
+            >
+              Skip to main content
+            </a>
 
-        {/* Navigation Bar */}
-        <Navbar />
+            <Navbar />
 
-        {/* ✅ Single Route – SPA-style Full Page */}
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <main>
-                <section id="home">
-                  <Home />
-                </section>
-                <section id="about">
-                  <About />
-                </section>
-                <section id="services">
-                  <Services />
-                </section>
-                <section id="benefits">
-                  <Benefits />
-                </section>
-                <section id="pricing">
-                  <Plans />
-                </section>
-                <section id="testimonials">
-                  <Testimonials />
-                </section>
-                <section id="contact">
-                  <Contact />
-                </section>
-              </main>
-            }
-          />
-        </Routes>
+            <Routes>
+              <Route path="/" element={<MainPage />} />
+              <Route path="/about" element={<MainPage targetSection="about" />} />
+              <Route path="/services" element={<MainPage targetSection="services" />} />
+              <Route path="/benefits" element={<MainPage targetSection="benefits" />} />
+              <Route path="/pricing" element={<MainPage targetSection="pricing" />} />
+              <Route path="/testimonials" element={<MainPage targetSection="testimonials" />} />
+              <Route path="/faq" element={<MainPage targetSection="faq" />} />
+              <Route path="/contact" element={<MainPage targetSection="contact" />} />
+              <Route path="*" element={<MainPage />} />
+            </Routes>
 
-        {/* Floating Buttons */}
-        <ContactStickyButton />
-        <ScrollToTopButton />
-
-        {/* Footer */}
-        <Footer />
-      </div>
-    </Router>
+            <ContactStickyButton />
+            <ScrollToTopButton />
+            <Footer />
+          </div>
+        </Router>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

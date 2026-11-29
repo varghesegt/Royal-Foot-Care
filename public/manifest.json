@@ -1,19 +1,24 @@
 {
   "short_name": "Royal Foot Care",
   "name": "Royal Foot Care – Foot Reflexology & Pedicure in Trichy",
-  "description": "Certified women's foot reflexology and pedicure center in Melapudur, Trichy. Therapeutic massage, natural stress relief & hygiene-focused treatments.",
+  "description": "Certified foot reflexology, therapeutic foot massage, and pedicure center in Melapudur, Trichy for women and men.",
   "lang": "en-IN",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0e0e0e",
-  "background_color": "#ffffff",
+  "theme_color": "#07090d",
+  "background_color": "#07090d",
   "icons": [
     {
       "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
+    },
+    {
+      "src": "favicon-32x32.png",
+      "type": "image/png",
+      "sizes": "32x32"
     },
     {
       "src": "logo192.png",
@@ -56,12 +61,12 @@
   ],
   "screenshots": [
     {
-      "src": "img1.webp",
+      "src": "img3.webp",
       "sizes": "1280x720",
       "type": "image/webp"
     },
     {
-      "src": "img11.webp",
+      "src": "img1.webp",
       "sizes": "1280x720",
       "type": "image/webp"
     }

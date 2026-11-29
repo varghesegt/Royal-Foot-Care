@@ -1,31 +1,36 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
-  darkMode: 'class', // or 'media'
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
-        display: ['Poppins', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        body: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        dark: '#0e0e0e',
+        dark: '#07090d',
+        surface: '#0d1218',
+        card: '#121922',
         light: '#ffffff',
-        primary: '#14b8a6', // teal-500
-        secondary: '#0d9488', // teal-600
-        accent: '#a855f7', // purple-500
-        muted: '#9ca3af',
+        primary: '#14b8a6',
+        secondary: '#0d9488',
+        gold: {
+          300: '#f3dc8b',
+          400: '#e5c158',
+          500: '#d4af37',
+          600: '#b59024',
+        },
+        muted: '#94a3b8',
+      },
+      boxShadow: {
+        luxury: '0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06)',
+        'teal-glow': '0 10px 35px -10px rgba(20, 184, 166, 0.35)',
+        'gold-glow': '0 10px 35px -10px rgba(212, 175, 55, 0.28)',
       },
       animation: {
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        'text-glow': 'textGlow 3s ease-in-out infinite alternate',
-      },
-      keyframes: {
-        textGlow: {
-          '0%': { textShadow: '0 0 4px #0ff, 0 0 10px #0ff' },
-          '100%': { textShadow: '0 0 15px #0ff, 0 0 30px #0ff' },
-        },
+        'pulse-slow': 'pulse 3.5s ease-in-out infinite',
       },
     },
   },

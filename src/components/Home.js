@@ -1,140 +1,181 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Title, Meta, Link as HeadLink } from 'react-head';
-import { useNavigate } from 'react-router-dom'; // ✅ Correct import for CRA
-
-const slides = [
-  {
-    src: '/img3.webp',
-    title: 'Foot Reflexology in Trichy',
-    description:
-      'Best foot reflexology in Trichy to relieve stress, improve circulation, and naturally enhance overall wellness.',
-  },
-  {
-    src: '/img1.webp',
-    title: 'Therapeutic Foot Massage',
-    description:
-      'Relax and heal with expert foot massage therapy in Trichy — improves blood flow, relieves pain, and refreshes your body.',
-  },
-  {
-    src: '/img11.webp',
-    title: 'Pedicure Spa Services',
-    description:
-      'Rejuvenate your feet with cleansing, exfoliation, and moisturizing pedicure services at Royal Foot Care, Trichy.',
-  },
-];
+import { Link } from 'react-scroll';
+import {
+  FaStar,
+  FaWhatsapp,
+  FaShieldAlt,
+  FaUserCheck,
+  FaLeaf,
+  FaChevronLeft,
+  FaChevronRight,
+  FaArrowRight,
+} from 'react-icons/fa';
+import { HERO_SLIDES, SITE_INFO, TRUST_PILLARS, getWhatsAppUrl } from '../data/siteData';
 
 export default function Home() {
   const [current, setCurrent] = useState(0);
-  const navigate = useNavigate(); // ✅ CRA navigation
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return undefined;
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 4500);
+      setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
     return () => clearInterval(interval);
-  }, []);
+  }, [paused]);
+
+  const goPrev = () =>
+    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const goNext = () => setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
+
+  const activeSlide = HERO_SLIDES[current];
 
   return (
-    <>
-      {/* 🔍 SEO Meta Tags */}
-      <Title>Royal Foot Care – Foot Reflexology, Pedicure & Massage in Trichy</Title>
-      <Meta name="description" content="Royal Foot Care in Trichy offers certified foot reflexology, pain relief massage, and pedicure spa services for men and women. Visit us in Melapudur today!" />
-      <Meta name="keywords" content="foot reflexology Trichy, foot massage Trichy, pedicure Trichy, women foot spa Trichy, foot therapy Tiruchirappalli, Royal Foot Care" />
-      <Meta name="author" content="Royal Foot Care" />
-      <Meta property="og:title" content="Foot Reflexology & Pedicure Spa in Trichy | Royal Foot Care" />
-      <Meta property="og:description" content="Certified therapists offering the best foot reflexology, therapeutic massage, and pedicure services in Trichy. Book now for stress relief and wellness." />
-      <Meta property="og:image" content="https://royalfootcare.in/logo192.png" />
-      <Meta property="og:url" content="https://royalfootcare.in" />
-      <Meta name="twitter:card" content="summary_large_image" />
-      <HeadLink rel="canonical" href="https://royalfootcare.in/" />
-      <HeadLink rel="preload" as="image" href="/img3.webp" />
-      <HeadLink rel="icon" type="image/png" href="/logo192.png" sizes="192x192" />
-      <HeadLink rel="apple-touch-icon" href="/logo192.png" />
-
-      {/* 🧠 JSON-LD Structured Data */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          name: 'Royal Foot Care',
-          image: 'https://royalfootcare.in/logo192.png',
-          '@id': 'https://royalfootcare.in',
-          url: 'https://royalfootcare.in',
-          telephone: '+91-7904747979',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: '6/i Ramesh Building, Melapudur',
-            addressLocality: 'Tiruchirappalli',
-            postalCode: '620001',
-            addressCountry: 'IN',
-          },
-          openingHours: 'Mo-Su 10:30-21:00',
-          priceRange: '₹₹',
+    <section
+      id="home"
+      aria-label="Royal Foot Care Trichy Hero"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#07090d] pt-24 pb-8"
+    >
+      {/* Background Slides (cross-fade without unmounting LCP image) */}
+      <div className="absolute inset-0 z-0">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === current;
+          return (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              width={slide.width}
+              height={slide.height}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              decoding={idx === 0 ? 'sync' : 'async'}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-out ${
+                isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+              }`}
+            />
+          );
         })}
-      </script>
 
-      {/* 🖼 Hero Slideshow */}
-      <main>
-        <section
-          id="home"
-          className="relative min-h-screen flex items-center justify-center text-white overflow-hidden bg-black"
-        >
-          <div className="absolute inset-0 z-0">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.6 }}
-                className="absolute inset-0 w-full h-full"
-              >
-                <img
-                  src={slides[current].src}
-                  alt={`${slides[current].title} | Royal Foot Care Trichy`}
-                  loading={current === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="w-full h-full object-cover object-center transition-all duration-700 ease-in-out"
-                />
-                <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center px-4">
-                  <motion.h1
-                    className="text-4xl md:text-5xl font-bold text-white mb-4"
-                    initial={{ opacity: 0, y: -30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {slides[current].title}
-                  </motion.h1>
-                  <motion.p
-                    className="text-lg md:text-xl text-gray-100 max-w-xl mb-6"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1, duration: 0.5 }}
-                  >
-                    {slides[current].description}
-                  </motion.p>
-                  <motion.button
-  onClick={() => {
-    const plansSection = document.getElementById('pricing');
-    if (plansSection) {
-      plansSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  }}
-  className="px-6 py-3 text-lg font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-2xl shadow-xl transition-transform transform hover:scale-105"
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.2, duration: 0.4 }}
->
-  Book Now
-</motion.button>
+        {/* Luxury Multi-Layer Gradient Scrim for WCAG Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07090d]/95 via-[#07090d]/75 to-[#07090d]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-transparent to-[#07090d]/60" />
+      </div>
 
-                </div>
-              </motion.div>
-            </AnimatePresence>
+      {/* Main Hero Content */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 my-auto py-12 md:py-16">
+        <div className="max-w-3xl">
+          {/* Eyebrow Pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold-400/30 text-xs sm:text-sm font-medium text-gold-300 mb-6">
+            <FaStar className="text-gold-400" aria-hidden="true" />
+            <span>{activeSlide.eyebrow}</span>
           </div>
-        </section>
-      </main>
-    </>
+
+          {/* Single Semantic H1 */}
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-4">
+            {activeSlide.title}
+          </h1>
+
+          <p className="text-lg sm:text-xl md:text-2xl font-medium text-teal-300 mb-4">
+            {activeSlide.subtitle}
+          </p>
+
+          <p className="text-base sm:text-lg text-slate-200/90 max-w-2xl leading-relaxed mb-8">
+            {activeSlide.description}
+          </p>
+
+          {/* Primary & Secondary CTAs */}
+          <div className="flex flex-wrap items-center gap-4 mb-10">
+            <a
+              href={getWhatsAppUrl(
+                `Hi Royal Foot Care! I'd like to book a ${activeSlide.title} session in Trichy.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-teal-400 to-teal-500 hover:from-teal-300 hover:to-teal-400 text-slate-950 font-bold text-base shadow-teal-glow transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <FaWhatsapp className="text-lg" aria-hidden="true" />
+              Book Session via WhatsApp
+            </a>
+
+            <Link
+              to="pricing"
+              smooth
+              duration={500}
+              offset={-80}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-semibold text-base cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Explore Pricing &amp; Packages
+              <FaArrowRight className="text-sm text-gold-300" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Slide Controls + Quick Indicators */}
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous highlight slide"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
+              >
+                <FaChevronLeft className="text-xs" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next highlight slide"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
+              >
+                <FaChevronRight className="text-xs" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === current}
+                  aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+                  onClick={() => setCurrent(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === current ? 'w-8 bg-teal-400' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Trust & Credibility Bar */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 mt-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-[#0d1218]/85 backdrop-blur-xl border border-white/10 shadow-luxury">
+          {TRUST_PILLARS.map((pillar, index) => {
+            const icons = [FaUserCheck, FaStar, FaShieldAlt, FaLeaf];
+            const Icon = icons[index];
+            return (
+              <div key={pillar.label} className="flex items-start gap-3">
+                <span className="mt-0.5 p-2 rounded-xl bg-teal-500/10 border border-teal-400/20 text-teal-300 shrink-0">
+                  <Icon className="text-base" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-white leading-snug">{pillar.label}</p>
+                  <p className="text-xs text-slate-400 leading-snug mt-0.5">{pillar.detail}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <p className="sr-only">
+          {SITE_INFO.brandName} — {SITE_INFO.fullAddress}. Call {SITE_INFO.phoneDisplay}.
+        </p>
+      </div>
+    </section>
   );
 }

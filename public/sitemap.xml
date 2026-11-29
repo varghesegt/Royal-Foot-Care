@@ -1,52 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset 
+<urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
-
-  <!-- Homepage -->
   <url>
     <loc>https://royalfootcare.in/</loc>
-    <lastmod>2025-07-03</lastmod>
-    <priority>1.00</priority>
-    <changefreq>daily</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://royalfootcare.in/" />
-  </url>
-
-  <!-- Services Page (Ideally use route like /services) -->
-  <url>
-    <loc>https://royalfootcare.in/services</loc>
-    <lastmod>2025-07-03</lastmod>
-    <priority>0.90</priority>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://royalfootcare.in/services" />
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://royalfootcare.in/og-cover.jpg</image:loc>
+      <image:title>Royal Foot Care – Foot Reflexology &amp; Wellness Spa in Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/img3.webp</image:loc>
+      <image:title>Foot Reflexology Therapy in Melapudur, Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/img1.webp</image:loc>
+      <image:title>Therapeutic Foot Massage Session at Royal Foot Care Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/img4-card.jpg</image:loc>
+      <image:title>Certified Reflexology Care in Tiruchirappalli</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/services/img2.webp</image:loc>
+      <image:title>Luxury Floral Pedicure Spa in Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/services/img7.webp</image:loc>
+      <image:title>Aromatherapy &amp; Reflexology Oils at Royal Foot Care</image:title>
+    </image:image>
   </url>
-
-  <!-- About Us -->
-  <url>
-    <loc>https://royalfootcare.in/about</loc>
-    <lastmod>2025-07-03</lastmod>
-    <priority>0.85</priority>
-    <changefreq>monthly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://royalfootcare.in/about" />
-  </url>
-
-  <!-- Testimonials -->
-  <url>
-    <loc>https://royalfootcare.in/testimonials</loc>
-    <lastmod>2025-07-03</lastmod>
-    <priority>0.75</priority>
-    <changefreq>monthly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://royalfootcare.in/testimonials" />
-  </url>
-
-  <!-- Contact Page -->
-  <url>
-    <loc>https://royalfootcare.in/contact</loc>
-    <lastmod>2025-07-03</lastmod>
-    <priority>0.90</priority>
-    <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://royalfootcare.in/contact" />
-  </url>
-
 </urlset>

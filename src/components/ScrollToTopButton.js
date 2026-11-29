@@ -4,34 +4,24 @@ import { FaArrowUp } from 'react-icons/fa';
 export default function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
 
-  // Show button when scrollY > 200
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 200) {
-        setVisible(true);
-      } else {
-        setVisible(false);
-      }
+      setVisible(window.scrollY > 300);
     };
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
-  // Scroll to top
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
+  if (!visible) return null;
 
-  return visible ? (
+  return (
     <button
-      onClick={scrollToTop}
-      className="fixed bottom-5 left-5 z-50 p-3 bg-gradient-to-r from-teal-500 to-blue-500 text-white rounded-full shadow-md hover:scale-110 transition-transform duration-300"
-      aria-label="Scroll to top"
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      className="fixed bottom-6 left-6 z-50 p-3.5 bg-[#121922]/90 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-white/15 rounded-full shadow-luxury backdrop-blur-md hover:scale-105 transition-all duration-200"
+      aria-label="Scroll back to top"
     >
-      <FaArrowUp size={20} />
+      <FaArrowUp className="text-base" />
     </button>
-  ) : null;
+  );
 }
