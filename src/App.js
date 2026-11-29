@@ -9,54 +9,44 @@ import Services from './components/Services';
 import Benefits from './components/Benefits';
 import Plans from './components/Plans';
 import Testimonials from './components/Testimonials';
+import LocalSeoSection from './components/LocalSeoSection';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ContactStickyButton from './components/ContactStickyButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import { ROUTE_SEO_CONFIG } from './data/siteData';
 
-const ROUTE_SECTION_MAP = {
-  '/about': {
-    id: 'about',
-    title: 'About Royal Foot Care | Foot Reflexology Studio in Melapudur, Trichy',
-  },
-  '/services': {
-    id: 'services',
-    title: 'Reflexology & Pedicure Services in Trichy | Royal Foot Care',
-  },
-  '/benefits': {
-    id: 'benefits',
-    title: 'Benefits of Foot Reflexology | Royal Foot Care Trichy',
-  },
-  '/pricing': {
-    id: 'pricing',
-    title: 'Pricing & Value Packages | Royal Foot Care Trichy',
-  },
-  '/testimonials': {
-    id: 'testimonials',
-    title: '4.9★ Client Reviews | Royal Foot Care Trichy',
-  },
-  '/faq': {
-    id: 'faq',
-    title: 'Frequently Asked Questions | Royal Foot Care Trichy',
-  },
-  '/contact': {
-    id: 'contact',
-    title: 'Book Appointment & Location | Royal Foot Care Melapudur, Trichy',
-  },
-};
+function updateHeadMeta(meta) {
+  if (!meta) return;
+  document.title = meta.title;
 
-const DEFAULT_TITLE =
-  'Royal Foot Care | Best Foot Reflexology, Massage & Pedicure Spa in Trichy';
+  const setMetaTag = (selector, attr, value) => {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute(attr, value);
+  };
+
+  setMetaTag('meta[name="description"]', 'content', meta.description);
+  setMetaTag('meta[property="og:title"]', 'content', meta.title);
+  setMetaTag('meta[property="og:description"]', 'content', meta.description);
+  setMetaTag('meta[property="og:url"]', 'content', meta.canonical);
+  setMetaTag('meta[name="twitter:title"]', 'content', meta.title);
+  setMetaTag('meta[name="twitter:description"]', 'content', meta.description);
+  setMetaTag('link[rel="canonical"]', 'href', meta.canonical);
+}
 
 function MainPage({ targetSection }) {
   const location = useLocation();
 
   useEffect(() => {
-    const routeMeta = ROUTE_SECTION_MAP[location.pathname];
-    document.title = routeMeta ? routeMeta.title : DEFAULT_TITLE;
+    const normalizedPath =
+      location.pathname.length > 1 && location.pathname.endsWith('/')
+        ? location.pathname.slice(0, -1)
+        : location.pathname;
+    const routeMeta = ROUTE_SEO_CONFIG[normalizedPath] || ROUTE_SEO_CONFIG['/'];
+    updateHeadMeta(routeMeta);
 
-    const sectionId = targetSection || routeMeta?.id;
+    const sectionId = targetSection || (normalizedPath !== '/' ? routeMeta.id : null);
     if (sectionId) {
       const el = document.getElementById(sectionId);
       if (el) {
@@ -73,6 +63,7 @@ function MainPage({ targetSection }) {
       <Benefits />
       <Plans />
       <Testimonials />
+      <LocalSeoSection />
       <FAQ />
       <Contact />
     </main>

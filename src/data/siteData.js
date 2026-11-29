@@ -1,6 +1,6 @@
 export const SITE_INFO = {
   brandName: 'Royal Foot Care',
-  tagline: 'Certified Foot Reflexology, Massage & Luxury Pedicure Spa',
+  tagline: 'Best Foot Reflexology, Foot Massage & Luxury Pedicure Spa in Trichy',
   city: 'Tiruchirappalli (Trichy)',
   locality: 'Melapudur',
   addressLine1: 'Ground Floor, Door No 6/I, Ramesh Building',
@@ -24,38 +24,105 @@ export function getWhatsAppUrl(message) {
   return `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export const ROUTE_SEO_CONFIG = {
+  '/': {
+    id: 'home',
+    title: 'Royal Foot Care | Best Foot Reflexology, Foot Massage & Pedicure Spa in Trichy',
+    description:
+      'Visit Royal Foot Care in Melapudur, Trichy for certified foot reflexology, therapeutic heel pain & stress relief massage, and luxury pedicures. Rated 4.9/5 by 500+ clients. Open daily 10:30 AM–9:00 PM.',
+    canonical: 'https://royalfootcare.in/',
+    breadcrumbName: 'Home',
+  },
+  '/about': {
+    id: 'about',
+    title: 'About Royal Foot Care | Certified Reflexology & Women-Friendly Spa in Trichy',
+    description:
+      'Discover Royal Foot Care in Melapudur, Tiruchirappalli — certified female and male therapists, sanitized equipment, cold-pressed herbal oils, and 4.9★ rated reflexology care.',
+    canonical: 'https://royalfootcare.in/about',
+    breadcrumbName: 'About Us',
+  },
+  '/services': {
+    id: 'services',
+    title: 'Foot Reflexology, Pain Relief Massage & Pedicure Services in Trichy | Royal Foot Care',
+    description:
+      'Explore 6 specialized therapies in Trichy: Deep Relaxation Reflexology, Stress & Tension Relief, Heel Pain & Mobility Support, Luxury Botanical Pedicure, Women’s Hormonal Balance & Men’s Vital Energy Massage.',
+    canonical: 'https://royalfootcare.in/services',
+    breadcrumbName: 'Services',
+  },
+  '/benefits': {
+    id: 'benefits',
+    title: 'Benefits of Foot Reflexology for Pain, Sleep & Stress | Royal Foot Care Trichy',
+    description:
+      'Learn how targeted foot reflexology in Trichy relieves heel & plantar pain, improves blood circulation, lowers stress cortisol, and promotes deeper sleep naturally.',
+    canonical: 'https://royalfootcare.in/benefits',
+    breadcrumbName: 'Benefits',
+  },
+  '/pricing': {
+    id: 'pricing',
+    title: 'Foot Reflexology & Pedicure Price List in Trichy (From ₹700) | Royal Foot Care',
+    description:
+      'Transparent pricing at Royal Foot Care, Melapudur, Trichy: Pedicures from ₹700, Foot Reflexology from ₹900, 90-min Combo ₹1,800, and Silver/Gold/Platinum wellness packages starting at ₹5,000.',
+    canonical: 'https://royalfootcare.in/pricing',
+    breadcrumbName: 'Pricing & Packages',
+  },
+  '/testimonials': {
+    id: 'testimonials',
+    title: '4.9★ Google Reviews & Client Testimonials | Royal Foot Care Trichy',
+    description:
+      'Read verified 5-star reviews from 500+ women and men who trust Royal Foot Care in Melapudur, Trichy for relaxing foot reflexology, heel pain relief, and hygienic pedicures.',
+    canonical: 'https://royalfootcare.in/testimonials',
+    breadcrumbName: 'Client Reviews',
+  },
+  '/faq': {
+    id: 'faq',
+    title: 'Foot Reflexology FAQs, Timings & Women Safety | Royal Foot Care Trichy',
+    description:
+      'Answers to common questions about women-friendly female therapists, foot reflexology prices in Trichy, Melapudur directions near Central Bus Stand, and walk-in availability.',
+    canonical: 'https://royalfootcare.in/faq',
+    breadcrumbName: 'FAQs',
+  },
+  '/contact': {
+    id: 'contact',
+    title: 'Book Appointment & Directions in Melapudur, Trichy | Royal Foot Care',
+    description:
+      'Book your foot reflexology or pedicure appointment at Royal Foot Care, Ground Floor 6/I Ramesh Building, Melapudur, Tiruchirappalli 620001. Call or WhatsApp +91 79047 47979.',
+    canonical: 'https://royalfootcare.in/contact',
+    breadcrumbName: 'Contact & Booking',
+  },
+};
+
 export const HERO_SLIDES = [
   {
     src: '/img3.webp',
     width: 4518,
     height: 3015,
-    eyebrow: 'Melapudur, Tiruchirappalli • Rated 4.9★ on Google',
-    title: 'Foot Reflexology in Trichy',
+    eyebrow: 'Melapudur, Tiruchirappalli (Trichy) • Rated 4.9★ on Google',
+    title: 'Best Foot Reflexology in Trichy',
     subtitle: 'Restore Balance. Relieve Pain. Reclaim Deep Calm.',
     description:
-      'Authentic pressure-point foot reflexology by certified therapists in a serene, hygienic, women-friendly studio in the heart of Trichy.',
+      'Authentic pressure-point foot reflexology by certified female and male therapists in a serene, hygienic, women-friendly studio in Melapudur, Trichy.',
     alt: 'Warm floral foot soak and reflexology care at Royal Foot Care in Melapudur, Trichy',
   },
   {
     src: '/img1.webp',
     width: 4031,
     height: 2687,
-    eyebrow: 'Targeted Pain & Stress Relief • Cold-Pressed Oils',
-    title: 'Therapeutic Foot Massage',
-    subtitle: 'Targeted Relief for Heels, Arches & Fatigue.',
+    eyebrow: 'Heel Pain, Arch Stiffness & Stress Relief • Cold-Pressed Oils',
+    title: 'Therapeutic Foot Massage in Trichy',
+    subtitle: 'Targeted Relief for Heels, Arches & Daily Fatigue.',
     description:
-      'Release stubborn tension, ease plantar & heel pain, and boost natural circulation with restorative therapeutic foot massage.',
+      'Release stubborn tension, ease plantar & heel discomfort, and boost natural blood circulation with restorative therapeutic foot massage.',
     alt: 'Therapist performing pressure-point therapeutic foot massage at Royal Foot Care Trichy',
   },
   {
     src: '/services/img2.webp',
     width: 6201,
     height: 4138,
-    eyebrow: '100% Sanitized Tools • Separate Suites for Women & Men',
-    title: 'Luxury Pedicure Spa',
+    eyebrow: '100% Sanitized Tools • Private Suites for Women & Men',
+    title: 'Luxury Pedicure Spa in Trichy',
     subtitle: 'Cleansing, Exfoliation & Silky Hydration.',
     description:
-      'Pamper tired feet with warm botanical soaks, gentle exfoliation, cuticle care, and deeply nourishing organic moisturizers.',
+      'Pamper tired feet with warm floral botanical soaks, gentle exfoliation, cuticle care, and deeply nourishing organic moisturizers.',
     alt: 'Botanical floral water soak during a luxury pedicure spa at Royal Foot Care Trichy',
   },
 ];
@@ -86,11 +153,11 @@ export const SERVICES_DATA = [
     duration: '45 – 60 min',
     idealFor: 'First-timers, seniors & deep sleep',
     description:
-      'Gentle, rhythmic foot reflexology that quiets the nervous system, melts away bodily fatigue, and restores healthy circulation.',
+      'Gentle, rhythmic foot reflexology in Trichy that quiets the nervous system, melts away bodily fatigue, and restores healthy circulation.',
     image: '/services/img9.webp',
     width: 4271,
     height: 2851,
-    alt: 'Deep relaxation foot reflexology therapy session in Trichy',
+    alt: 'Deep relaxation foot reflexology therapy session in Melapudur, Trichy',
   },
   {
     title: 'Stress & Tension Relief',
@@ -102,39 +169,39 @@ export const SERVICES_DATA = [
     image: '/services/img6.webp',
     width: 1920,
     height: 1280,
-    alt: 'Herbal infusion oils and warm spa towels prepared for stress relief therapy',
+    alt: 'Herbal infusion oils and warm spa towels prepared for stress relief foot massage',
   },
   {
     title: 'Pain & Mobility Support',
     category: 'Therapeutic Care',
     duration: '60 – 90 min',
-    idealFor: 'Heel pain, arch stiffness & elders',
+    idealFor: 'Heel pain, plantar stiffness & elders',
     description:
-      'Precision reflex-zone work for plantar discomfort, ankle stiffness, and long-standing aches to help you walk lighter every day.',
+      'Precision reflex-zone work for heel soreness, arch stiffness, and standing fatigue to help you walk comfortably every day.',
     image: '/img1.webp',
     width: 4031,
     height: 2687,
-    alt: 'Targeted pain and mobility foot reflexology massage at Royal Foot Care',
+    alt: 'Targeted heel pain and mobility foot reflexology massage at Royal Foot Care Trichy',
   },
   {
     title: 'Luxury Botanical Pedicure',
     category: 'Foot Spa & Grooming',
     duration: '45 – 60 min',
-    idealFor: 'Dry heels, foot hygiene & pampering',
+    idealFor: 'Cracked heels, foot hygiene & pampering',
     description:
       'Warm floral soak, gentle mineral exfoliation, nail & cuticle care, and deep botanical hydration for noticeably softer, refreshed feet.',
     image: '/services/img2.webp',
     width: 6201,
     height: 4138,
-    alt: 'Luxury botanical pedicure soak with fresh flowers in Trichy',
+    alt: 'Luxury botanical pedicure soak with fresh flowers in Tiruchirappalli',
   },
   {
     title: 'Hormonal Balance Therapy (Women)',
     category: 'Women-Friendly Care',
     duration: '60 min',
-    idealFor: 'Cycle comfort, PCOS support & calm',
+    idealFor: 'Cycle comfort, relaxation & calm',
     description:
-      'Performed exclusively by trained women therapists in a private setting to ease menstrual discomfort, fatigue, and stress.',
+      'Performed exclusively by trained women therapists in a private ladies-friendly setting to ease menstrual discomfort, fatigue, and stress.',
     image: '/services/img5.webp',
     width: 1920,
     height: 1280,
@@ -144,20 +211,20 @@ export const SERVICES_DATA = [
     title: 'Vital Energy Reflexology (Men)',
     category: 'Restorative Vitality',
     duration: '60 – 90 min',
-    idealFor: 'Stamina, recovery & muscle tension',
+    idealFor: 'Stamina, recovery & leg tension',
     description:
       'Invigorating lower-leg and sole reflexology crafted to accelerate recovery, relieve standing fatigue, and boost daily vitality.',
     image: '/services/img7.webp',
     width: 1920,
     height: 1280,
-    alt: 'Candlelit aromatherapy and essential oils for vital energy reflexology',
+    alt: 'Candlelit aromatherapy and essential oils for vital energy foot reflexology',
   },
 ];
 
 export const BENEFITS_DATA = [
   {
     title: 'Relieves Heel & Joint Pain',
-    desc: 'Targets pressure points linked to plantar fasciitis, arch fatigue, and lower-body stiffness.',
+    desc: 'Targets pressure points linked to plantar discomfort, arch fatigue, and lower-body stiffness.',
   },
   {
     title: 'Lowers Stress & Anxiety',
@@ -315,6 +382,40 @@ export const TESTIMONIALS_DATA = [
   },
 ];
 
+export const CONDITIONS_SUPPORTED = [
+  {
+    title: 'Heel, Arch & Standing Fatigue',
+    detail:
+      'Tailored for teachers, retail owners, doctors, and travelers experiencing sore heels or tired arches.',
+  },
+  {
+    title: 'Work Stress, Migraines & Poor Sleep',
+    detail:
+      'Calming reflex-zone therapy that lowers nervous tension and helps restore deeper, restful sleep.',
+  },
+  {
+    title: 'Women’s Cycle & Wellness Comfort',
+    detail:
+      'Private women-only sessions led by certified female therapists for hormonal balance and gentle relief.',
+  },
+  {
+    title: 'Senior Citizen Mobility & Circulation',
+    detail:
+      'Safe, controlled-pressure lower-leg and foot massage to ease stiffness and support circulation.',
+  },
+];
+
+export const TRICHY_AREAS_SERVED = [
+  { area: 'Melapudur', note: 'Studio Location (Ground Floor, Ramesh Building)' },
+  { area: 'Cantonment', note: '5 mins away' },
+  { area: 'Central Bus Stand & Trichy Junction', note: '5–7 mins away' },
+  { area: 'Thillai Nagar', note: '10 mins away' },
+  { area: 'Woraiyur & Puthur', note: '10–12 mins away' },
+  { area: 'Tennur & Anna Nagar', note: '10 mins away' },
+  { area: 'KK Nagar & Airport Road', note: '12–15 mins away' },
+  { area: 'Srirangam & Tiruvanaikoil', note: '18 mins away' },
+];
+
 export const FAQ_DATA = [
   {
     question: 'Is Royal Foot Care safe and comfortable for women in Trichy?',
@@ -329,7 +430,7 @@ export const FAQ_DATA = [
   {
     question: 'Where are you located in Trichy and what are your timings?',
     answer:
-      'Visit us at Ground Floor, Door No 6/I, Ramesh Building, Melapudur, Tiruchirappalli, Tamil Nadu 620001 (easily accessible from Cantonment & Central Bus Stand). We are open every day from 10:30 AM to 9:00 PM.',
+      'Visit us at Ground Floor, Door No 6/I, Ramesh Building, Melapudur, Tiruchirappalli, Tamil Nadu 620001 (about 5 minutes from Cantonment, Central Bus Stand, and Trichy Railway Junction). We are open every day from 10:30 AM to 9:00 PM.',
   },
   {
     question: 'Do I need a prior appointment before visiting?',
@@ -337,8 +438,23 @@ export const FAQ_DATA = [
       'Walk-ins are always welcome, though booking ahead via WhatsApp or calling +91 79047 47979 guarantees zero wait time and lets you reserve your preferred therapist and time slot.',
   },
   {
-    question: 'Can foot reflexology help with heel pain, plantar fasciitis, or poor sleep?',
+    question: 'Can foot reflexology help with heel pain, plantar soreness, or poor sleep?',
     answer:
-      'Yes. Authentic reflexology stimulates nerve endings and improves local circulation, helping relieve plantar/heel tension, reduce stress cortisol, and promote deeper, more restful sleep.',
+      'Yes. Authentic reflexology stimulates nerve endings and improves local circulation, helping relieve plantar and heel tension, reduce stress cortisol, and promote deeper, more restful sleep.',
+  },
+  {
+    question: 'What is included in your pedicure spa in Trichy?',
+    answer:
+      'Our Basic Pedicure (45 min, ₹700) covers warm soaking, gentle nail shaping, cuticle care, and hydrating massage. Our Moisturising Spa Pedicure (60 min, ₹900) adds a floral mineral soak, exfoliating scrub, nourishing foot mask, and extended foot massage.',
+  },
+  {
+    question: 'Are your tools, foot tubs, and towels sanitized between clients?',
+    answer:
+      'Strictly yes. Every pedicure tub, reflexology tool, and therapy room is sanitized before each guest, and we use freshly laundered linens and single-use hygiene essentials.',
+  },
+  {
+    question: 'Can seniors or first-time spa visitors try foot reflexology safely?',
+    answer:
+      'Yes. Our therapists customize finger and thumb pressure to your comfort level—making sessions gentle and deeply soothing for elderly guests and first-time visitors alike.',
   },
 ];

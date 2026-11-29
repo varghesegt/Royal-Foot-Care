@@ -10,7 +10,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://royalfootcare.in/og-cover.jpg</image:loc>
-      <image:title>Royal Foot Care – Foot Reflexology &amp; Wellness Spa in Trichy</image:title>
+      <image:title>Royal Foot Care – Best Foot Reflexology &amp; Wellness Spa in Trichy</image:title>
     </image:image>
     <image:image>
       <image:loc>https://royalfootcare.in/img3.webp</image:loc>
@@ -26,11 +26,65 @@
     </image:image>
     <image:image>
       <image:loc>https://royalfootcare.in/services/img2.webp</image:loc>
-      <image:title>Luxury Floral Pedicure Spa in Trichy</image:title>
+      <image:title>Luxury Botanical Pedicure Spa in Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/services/img5.webp</image:loc>
+      <image:title>Women-Friendly Reflexology Therapy in Trichy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/services/img6.webp</image:loc>
+      <image:title>Herbal Oils &amp; Stress Relief Foot Massage Trichy</image:title>
     </image:image>
     <image:image>
       <image:loc>https://royalfootcare.in/services/img7.webp</image:loc>
-      <image:title>Aromatherapy &amp; Reflexology Oils at Royal Foot Care</image:title>
+      <image:title>Aromatherapy &amp; Vital Energy Reflexology at Royal Foot Care</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://royalfootcare.in/services/img9.webp</image:loc>
+      <image:title>Deep Relaxation Foot Reflexology in Trichy</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/services</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/pricing</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/benefits</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/testimonials</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/faq</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://royalfootcare.in/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>
