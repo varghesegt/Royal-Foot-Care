@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { HiMenu, HiX } from 'react-icons/hi';
-import { FaWhatsapp, FaPhoneAlt, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
+import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { SITE_INFO, getWhatsAppUrl } from '../data/siteData';
 
 const NAV_ITEMS = [
@@ -35,32 +35,6 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-[#07090d]/85 via-[#07090d]/45 to-transparent'
       }`}
     >
-      {/* Subtle Top Utility Bar on Desktop */}
-      <div className="hidden lg:block border-b border-white/5 bg-[#07090d]/70">
-        <div className="max-w-7xl mx-auto px-6 py-1.5 flex items-center justify-between text-xs text-slate-300">
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <FaMapMarkerAlt className="text-teal-400" aria-hidden="true" />
-              Melapudur, Tiruchirappalli (Trichy)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <FaClock className="text-gold-400" aria-hidden="true" />
-              {SITE_INFO.hours}
-            </span>
-          </div>
-          <div className="flex items-center gap-5">
-            <a
-              href={SITE_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 hover:text-teal-300 transition-colors"
-            >
-              <FaPhoneAlt className="text-teal-400" aria-hidden="true" />
-              {SITE_INFO.phoneDisplay}
-            </a>
-            <span className="text-gold-300 font-medium">★ {SITE_INFO.googleRating} Google Rated</span>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
         <Link
